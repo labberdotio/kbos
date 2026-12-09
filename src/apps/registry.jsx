@@ -8,12 +8,14 @@ import {
 	EditNote as EditNoteIcon,
 	Folder as FolderIcon,
 	Settings as SettingsIcon,
+	SmartToy as SmartToyIcon,
 	Terminal as TerminalIcon,
 } from '@mui/icons-material';
 
 import FilesApp from './FilesApp';
 import NotesApp from './NotesApp';
 import TerminalApp from './TerminalApp';
+import AgentApp from './AgentApp';
 import SettingsApp from './SettingsApp';
 import GuideApp from './GuideApp';
 import aurora from '../assets/wallpapers/aurora.svg';
@@ -53,6 +55,12 @@ export const APPS = {
 		component: TerminalApp,
 	},
 
+	agent: {
+		label: 'Agent',
+		icon: { glyph: <SmartToyIcon fontSize="inherit" />, tone: 'charcoal' },
+		component: AgentApp,
+	},
+
 	settings: {
 		label: 'Settings',
 		icon: { glyph: <SettingsIcon fontSize="inherit" />, tone: 'charcoal' },
@@ -67,7 +75,7 @@ export const APPS = {
 
 };
 
-export const APP_ORDER = ['files', 'notes', 'terminal', 'settings', 'guide'];
+export const APP_ORDER = ['files', 'notes', 'terminal', 'agent', 'settings', 'guide'];
 
 export const WALLPAPERS = [
 	{ id: 'aurora', label: 'Aurora', url: aurora },
