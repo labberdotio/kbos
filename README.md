@@ -1,3 +1,26 @@
-# KB Admin
-KB Admin
+# KB KBOS
+KB KBOS
 
+## KBOS (web desktop)
+
+`kbos` is a React (Vite) front-end that turns the knowledge bases into a
+small operating system, served by the Spring app at `/llm/kbos/`:
+
+- **Desktop** with a menu bar, dock, launcher (`Ctrl+Space`), notifications
+  and a right-click context menu; free-floating, resizable windows.
+- **Files** — knowledge bases as drives, their documents Finder-style with
+  their lifecycle status; open, delete, or ask a KB.
+- **Notes** — view and edit a document; saving uses the
+  `PUT /api/kbs/{kb}/documents/{id}` lifecycle above.
+- **Terminal** — a chat interface: anything that is not a local command is
+  streamed back from `POST /api/chat/stream`, resuming the chat by its id.
+- **Settings** and **Guide** — session/look-and-feel and in-OS docs.
+
+Building:
+
+```sh
+npm install
+npm run build     # outputs into the Spring app's static resources
+npm run dev       # dev server on :5173, proxying /llm/api to :8080
+node scripts/smoke.mjs   # headless-Chrome smoke test (npm run dev first)
+```
