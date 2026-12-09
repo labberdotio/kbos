@@ -5,6 +5,7 @@
 
 import {
 	AutoStories as AutoStoriesIcon,
+	CalendarMonth as CalendarMonthIcon,
 	EditNote as EditNoteIcon,
 	Folder as FolderIcon,
 	Settings as SettingsIcon,
@@ -16,6 +17,7 @@ import FilesApp from './FilesApp';
 import NotesApp from './NotesApp';
 import TerminalApp from './TerminalApp';
 import AgentApp from './AgentApp';
+import CalendarApp from './CalendarApp';
 import SettingsApp from './SettingsApp';
 import GuideApp from './GuideApp';
 import aurora from '../assets/wallpapers/aurora.svg';
@@ -61,6 +63,12 @@ export const APPS = {
 		component: AgentApp,
 	},
 
+	calendar: {
+		label: 'Calendar',
+		icon: { glyph: <CalendarMonthIcon fontSize="inherit" />, tone: 'charcoal' },
+		component: CalendarApp,
+	},
+
 	settings: {
 		label: 'Settings',
 		icon: { glyph: <SettingsIcon fontSize="inherit" />, tone: 'charcoal' },
@@ -75,7 +83,7 @@ export const APPS = {
 
 };
 
-export const APP_ORDER = ['files', 'notes', 'terminal', 'agent', 'settings', 'guide'];
+export const APP_ORDER = ['files', 'notes', 'terminal', 'agent', 'calendar', 'settings', 'guide'];
 
 export const WALLPAPERS = [
 	{ id: 'aurora', label: 'Aurora', url: aurora },
