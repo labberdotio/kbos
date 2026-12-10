@@ -33,7 +33,12 @@ small operating system, served by the Spring app at `/llm/kbos/`:
 - **Messages** — a Messages browser of the stored chats:
   the picked conversation's thread (from `GET /api/chat/conversations`)
   in the MUI X chat window, the KB's session list in a sidebar; pick a
-  conversation to continue it or compose a new one.
+  conversation to continue it or compose a new one. Each conversation
+  row carries the derive actions: summarize it or turn it into working
+  notes (`POST /api/chat/conversations/{id}/derive`), opening the
+  derived text in Notes as an editable draft that, when saved, becomes
+  a derived document of the KB — full lifecycle, `derived` tag, and
+  the source chat named in its description.
 - **Calendar** — a Calendar month view of a KB's documents on the days
   they were created or modified; double-click a document to open it in
   Notes.
