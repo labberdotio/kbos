@@ -11,7 +11,10 @@ small operating system, served by the Spring app at `/llm/kbos/`:
   folder per recent chat that cited documents, opening a Files view of
   exactly the cited documents.
 - **Files** — knowledge bases as drives, their documents Finder-style with
-  their lifecycle status; open, delete, or ask a KB.
+  their lifecycle status; open, delete, or ask a KB; the sidebar lists the
+  tags found in the current document set and filters by them, and the
+  document's context menu lists every tag in the KB with check marks,
+  toggling a document's tags through the tags endpoint above.
 - **Notes** — view and edit a document; saving uses the
   `PUT /api/kbs/{kb}/documents/{id}` lifecycle above.
 - **Editor** — the Monaco editor from VS Code on a KB's documents,
