@@ -7,7 +7,9 @@ KB KBOS
 small operating system, served by the Spring app at `/llm/kbos/`:
 
 - **Desktop** with a menu bar, dock, launcher (`Ctrl+Space`), notifications
-  and a right-click context menu; free-floating, resizable windows.
+  and a right-click context menu; free-floating, resizable windows; and a
+  folder per recent chat that cited documents, opening a Files view of
+  exactly the cited documents.
 - **Files** — knowledge bases as drives, their documents Finder-style with
   their lifecycle status; open, delete, or ask a KB.
 - **Notes** — view and edit a document; saving uses the
@@ -40,3 +42,32 @@ npm run build     # outputs into the Spring app's static resources
 npm run dev       # dev server on :5173, proxying /llm/api to :8080
 node scripts/smoke.mjs   # headless-Chrome smoke test (npm run dev first)
 ```
+
+## Chat history
+
+Every chat is a first-class entity like a document: a new chat gets a UUID,
+the first SSE event (`event: chat-id`) reports it to the client, and sending
+that UUID back as `"chatId"` resumes the chat. The whole exchange — user
+prompt and assistant answer with its reasoning — is stored per message in
+the `chat_message` table on the chat KB's datasource (`JdbcChatMemoryRepository`),
+so the history survives restarts and the memory advisor rebuilds the prompt
+context of a resumed chat from the database (windowed to the most recent
+messages).
+
+## Citations
+
+Every answer knows where it came from. A `RecordingVectorStore` wraps the
+retrieval of each request and records every chunk the search matches —
+its document, its position in that document, its score, and an excerpt —
+as a citation of the answer. The citations are emitted to the client as a
+`sources` SSE event (a JSON array) before the stream ends and stored
+alongside the exchange in the `chat_message_source` table, linked to the
+stored assistant message; a restored conversation reads them back through
+`GET /api/chat/conversations/{id}/sources`.
+
+The KBOS chat apps show the citations as chips under the answer — one per
+document, opening it in Notes, with a *show all* action opening a Files
+window listing exactly the cited documents — and the desktop grows a folder
+per recent conversation that cited documents (`GET /api/chat/matches`),
+labelled with the conversation's first question and opening that filtered
+Files view.
