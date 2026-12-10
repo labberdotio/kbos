@@ -6,6 +6,7 @@
 import {
 	AutoStories as AutoStoriesIcon,
 	CalendarMonth as CalendarMonthIcon,
+	Code as CodeIcon,
 	EditNote as EditNoteIcon,
 	Folder as FolderIcon,
 	Settings as SettingsIcon,
@@ -15,6 +16,7 @@ import {
 
 import FilesApp from './FilesApp';
 import NotesApp from './NotesApp';
+import EditorApp from './EditorApp';
 import TerminalApp from './TerminalApp';
 import AgentApp from './AgentApp';
 import CalendarApp from './CalendarApp';
@@ -51,6 +53,14 @@ export const APPS = {
 		component: NotesApp,
 	},
 
+	// Monaco is only fetched when the app first opens, so importing
+	// it here stays cheap
+	editor: {
+		label: 'Editor',
+		icon: { glyph: <CodeIcon fontSize="inherit" />, tone: 'charcoal' },
+		component: EditorApp,
+	},
+
 	terminal: {
 		label: 'Terminal',
 		icon: { glyph: <TerminalIcon fontSize="inherit" />, tone: 'charcoal' },
@@ -83,7 +93,7 @@ export const APPS = {
 
 };
 
-export const APP_ORDER = ['files', 'notes', 'terminal', 'agent', 'calendar', 'settings', 'guide'];
+export const APP_ORDER = ['files', 'notes', 'editor', 'terminal', 'agent', 'calendar', 'settings', 'guide'];
 
 export const WALLPAPERS = [
 	{ id: 'aurora', label: 'Aurora', url: aurora },
