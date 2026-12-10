@@ -7,9 +7,11 @@ KB KBOS
 small operating system, served by the Spring app at `/llm/kbos/`:
 
 - **Desktop** with a menu bar, dock, launcher (`Ctrl+Space`), notifications
-  and a right-click context menu; free-floating, resizable windows; and a
+  and a right-click context menu; free-floating, resizable windows; a
   folder per recent chat that cited documents, opening a Files view of
-  exactly the cited documents.
+  exactly the cited documents; and a folder per registered tag
+  (`GET /api/kbs/tags`), opening a Files view filtered to the
+  documents carrying that tag.
 - **Files** — knowledge bases as drives, their documents Finder-style with
   their lifecycle status; open, delete, or ask a KB; the sidebar lists the
   tags found in the current document set and filters by them, and the
