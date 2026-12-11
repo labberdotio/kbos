@@ -57,6 +57,15 @@ small operating system, served by the Spring app at `/llm/kbos/`:
 - **Calendar** — a Calendar month view of a KB's documents on the days
   they were created or modified; double-click a document to open it in
   Notes.
+- **KB Manager** — the knowledge bases' store health (`GET
+  /api/kbmgr/status`): one row per KB with its schema, the document,
+  vector, link and orphaned-chunk counts and a verdict badge (OK /
+  needs repair / missing tables); a row expands to its binding,
+  verdict breakdown and the fix for whatever is wrong. The actions
+  create a new KB (its schema and lifecycle tables are built through
+  `POST /api/kbmgr` and registered in the live config file), upgrade a
+  store that has fallen behind the current schema, and repair broken
+  document/chunk state without re-embedding.
 - **Settings** and **Guide** — session/look-and-feel and in-OS docs.
   Settings carries a light/dark theme switch and a dock-side
   switch (bottom, left or right; persisted per browser, applied
