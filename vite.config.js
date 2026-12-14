@@ -4,7 +4,11 @@ import react from '@vitejs/plugin-react';
 
 // KBOS is served by the Spring Boot app under its context path
 // (/llm/kbos/), so the production build lands in the app's static
-// resources. In dev, the API paths are proxied to a local backend.
+// resources. In dev, the API paths are proxied to a local backend;
+// KBOS_PROXY_TARGET overrides the target for containers, where the
+// backend usually lives on the host rather than in the same netns.
+const backendTarget = process.env.KBOS_PROXY_TARGET ?? 'http://localhost:8080';
+
 export default defineConfig({
 	plugins: [react()],
 	resolve: {
@@ -55,7 +59,7 @@ export default defineConfig({
 			].map((prefix) => [
 				prefix,
 				{
-					target: 'http://localhost:8080',
+					target: backendTarget,
 					changeOrigin: true,
 					// Fail fast with a clean 502 when the backend is down.
 					configure: (proxy) => {

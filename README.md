@@ -91,6 +91,34 @@ npm run dev       # dev server on :5173, proxying /llm/api to :8080
 node scripts/smoke.mjs   # headless-Chrome smoke test (npm run dev first)
 ```
 
+## Containers
+
+Two podman images, both tagged `kbos`:
+
+- **`Dockerfile.app`** — the dev image: the Vite dev server on :5173.
+  Point its API proxy at the backend with `KBOS_PROXY_TARGET`
+  (defaults to `http://localhost:8080`; from a container the backend on
+  the host is `http://host.containers.internal:8080`):
+
+  ```sh
+  podman build -t kbos-dev -f Dockerfile.app .
+  podman run --rm -p 5173:5173 kbos-dev
+  ```
+
+- **`Dockerfile.app.production`** — the standalone app image: the
+  Vite build served by nginx under `/llm/kbos/`, with the `/llm` API
+  paths proxied to the Spring backend via `KBOS_BACKEND`
+  (defaults to `http://host.containers.internal:8080`):
+
+  ```sh
+  podman build -t kbos -f Dockerfile.app.production .
+  podman run --rm -p 8081:80 -e KBOS_BACKEND=http://host.containers.internal:8080 kbos
+  ```
+
+`build.sh` builds the production image as `kbos` tagged with the
+branch and commit, plus `latest`, and pushes both to
+`LOCAL_REGISTRY` (default `buildregistry.localdomain`).
+
 ## Chat history
 
 Every chat is a first-class entity like a document: a new chat gets a UUID,

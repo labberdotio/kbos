@@ -1,0 +1,44 @@
+#
+# KBOS production image: the Vite build served by nginx under
+# /llm/kbos/ (the base path the app is built with), with the /llm API
+# paths proxied to the Spring backend.
+#
+# https://mherman.org/blog/dockerizing-a-react-app/
+#
+
+# build environment
+FROM node:22.22.1-trixie as build
+
+# set working directory
+WORKDIR /app
+
+# add `/app/node_modules/.bin` to $PATH
+ENV PATH /app/node_modules/.bin:$PATH
+
+# install app dependencies
+COPY ./package.json ./
+COPY ./package-lock.json ./
+RUN npm ci
+
+# add app (.dockerignore keeps node_modules and .git out of the context)
+COPY ./ ./
+
+# build (vite.config.js points outDir at the Spring app's resources for
+# the normal workflow; the standalone image builds into dist instead)
+RUN npx vite build --outDir dist
+
+# production environment
+FROM nginx:stable-trixie
+
+# The template is rendered by the nginx entrypoint at container start,
+# substituting ${KBOS_BACKEND} with the backend's scheme://host:port.
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY --from=build /app/dist /usr/share/nginx/html/llm/kbos
+
+# Backend the /llm API paths are proxied to (no path component).
+# host.containers.internal reaches the podman host; override with -e.
+ENV KBOS_BACKEND=http://host.containers.internal:8080
+
+EXPOSE 80
+
+# Start Nginx server (default CMD; the entrypoint renders the template)

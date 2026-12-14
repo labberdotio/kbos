@@ -1,0 +1,12 @@
+# Keep the build context small and the image clean: dependencies are
+# installed inside the image (npm ci), version control and local
+# droppings never belong in it.
+.git
+.gitignore
+node_modules
+dist
+build
+screenshots
+*.log
+__pycache__
+.DS_Store

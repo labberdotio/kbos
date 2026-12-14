@@ -1,0 +1,38 @@
+# Rendered by the nginx entrypoint at container start: ${KBOS_BACKEND}
+# (scheme://host:port, no path) is substituted from the environment, so
+# the backend URL can be set per-container with -e KBOS_BACKEND=...
+server {
+    listen 80;
+    server_name _;
+
+    # Convenience: the bare root goes to the desktop
+    location = / {
+        return 302 /llm/kbos/;
+    }
+
+    # KBOS desktop — the static build, served under its base path
+    location /llm/kbos/ {
+        root /usr/share/nginx/html;
+        index index.html;
+        try_files $uri $uri/ /llm/kbos/index.html;
+    }
+
+    # Everything else under /llm/ is the Spring backend. The longest
+    # prefix wins, so the static location above keeps its own files.
+    location /llm/ {
+        proxy_pass ${KBOS_BACKEND};
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+
+        # Chat answers stream as SSE: pass them through unbuffered
+        proxy_buffering off;
+        proxy_cache off;
+        proxy_read_timeout 3600s;
+
+        # Import and Scan upload whole folders/archives
+        client_max_body_size 512m;
+    }
+}
