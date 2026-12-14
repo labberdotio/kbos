@@ -20,6 +20,11 @@ server {
     # Everything else under /llm/ is the Spring backend. The longest
     # prefix wins, so the static location above keeps its own files.
     location /llm/ {
+        # The frontend calls carry the /llm prefix (API_ROOT), but the
+        # kbadm backend serves its API at the root (/api/...), so the
+        # prefix is stripped on the way out. If the backend ever runs
+        # under a /llm context path itself, drop this rewrite.
+        rewrite ^/llm/(.*)$ /$1 break;
         proxy_pass ${KBOS_BACKEND};
         proxy_http_version 1.1;
         proxy_set_header Connection "";
